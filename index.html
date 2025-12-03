@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmação Chácara 31/12 a 02/01</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { 
+      font-family: Arial, sans-serif; 
+      background:#f3f6fb; 
+      padding:20px; 
+      margin:0;
+    }
+    .container { 
+      max-width:800px; 
+      margin:auto; 
+      background:white; 
+      padding:24px; 
+      border-radius:12px; 
+      box-shadow:0 4px 14px rgba(0,0,0,0.08); 
+    }
+    h1 {
+      text-align:center; 
+      margin-top:0;
+      font-size:1.6rem;
+    }
+    .subtitulo {
+      text-align:center;
+      font-size:0.9rem;
+      color:#555;
+      margin-bottom:18px;
+    }
+    .info-box {
+      background:#ecf4ff;
+      border-left:4px solid #4a7dff;
+      padding:10px 12px;
+      border-radius:8px;
+      font-size:0.9rem;
+      margin-bottom:18px;
+    }
+    .info-box strong { display:block; }
+
+    .pix-box {
+      background:#fff9e6;
+      border-left:4px solid #ffb300;
+      padding:10px 12px;
+      border-radius:8px;
+      font-size:0.9rem;
+      margin-bottom:18px;
+    }
+
+    .pix-chave {
+      font-weight:bold;
+      font-size:1rem;
+      margin-top:6px;
+      word-break:break-all;
+    }
+
+    .btn-copiar {
+      margin-top:8px;
+      padding:6px 10px;
+      border:none;
+      border-radius:6px;
+      background:#4a7dff;
+      color:#fff;
+      font-size:0.8rem;
+      cursor:pointer;
+    }
+
+    .layout {
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+    }
+
+    .lista-wrapper {
+      flex:1 1 260px;
+      max-height:420px;
+      overflow-y:auto;
+      border:1px solid #dde3f0;
+      border-radius:10px;
+      padding:8px;
+      background:#fafbff;
+    }
+
+    .lista-titulo {
+      font-weight:bold;
+      font-size:0.9rem;
+      margin:4px 4px 8px;
+    }
+
+    .nome {
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:0.9rem;
+      margin:3px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      transition:background 0.15s, transform 0.05s;
+    }
+    .nome span.label {
+      font-size:0.75rem;
+      padding:2px 6px;
+      border-radius:999px;
+      margin-left:8px;
+      white-space:nowrap;
+    }
+    .nome:hover {
+      background:#e3ebff;
+      transform:translateX(1px);
+    }
+    .nome.respondeu-sim {
+      background:#e6f7ec;
+    }
+    .nome.respondeu-sim span.label {
+      background:#34a853;
+      color:#fff;
+    }
+    .nome.respondeu-nao {
+      background:#ffe8e6;
+    }
+    .nome.respondeu-nao span.label {
+      background:#d93025;
+      color:#fff;
+    }
+
+    .detalhes-wrapper {
+      flex:1 1 260px;
+    }
+
+    #detalhes {
+      margin-top:0;
+      padding:16px 14px;
+      border-radius:10px;
+      background:#f7f9ff;
+      border:1px solid #dde3f0;
+      display:none;
+      font-size:0.92rem;
+    }
+    #detalhes h3 {
+      margin-top:0;
+      margin-bottom:8px;
+    }
+    .valor-destaque {
+      font-size:1.4rem;
+      font-weight:bold;
+      margin:4px 0 10px;
+    }
+
+    .botoes {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    button {
+      padding:10px 14px;
+      cursor:pointer;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      font-size:0.9rem;
+    }
+    .sim { background:#34a853; color:white; }
+    .nao { background:#d93025; color:white; }
+
+    .status-texto {
+      margin-top:10px;
+      font-size:0.9rem;
+      font-weight:bold;
+    }
+
+    .rodape {
+      margin-top:18px;
+      font-size:0.78rem;
+      color:#777;
+      text-align:center;
+    }
+
+    @media (max-width:640px){
+      .layout { flex-direction:column; }
+      .lista-wrapper { max-height:280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Confirmação de Presença – Chácara 31/12 a 02/01</h1>
+    <p class="subtitulo">Clique no seu nome, veja o valor e marque se vai participar ou não.</p>
+
+    <div class="info-box">
+      <strong>Informações importantes</strong>
+      <div>✅ Prazo para pagamento: <b>até 15/12</b></div>
+      <div>✅ Valores já incluem chácara, cadeiras, comida e chope (quando tiver).</div>
+    </div>
+
+    <div class="pix-box">
+      <strong>PIX para pagamento</strong>
+      <div>Nome: Thiago Pereira da Silva</div>
+      <div class="pix-chave" id="pix-chave">40029485878</div>
+      <button class="btn-copiar" onclick="copiarPix()">Copiar chave PIX</button>
+      <span id="copiar-msg" style="font-size:0.8rem; margin-left:8px;"></span>
+    </div>
+
+    <div class="layout">
+      <div class="lista-wrapper">
+        <div class="lista-titulo">Lista de nomes</div>
+        <div id="lista-nomes"></div>
+      </div>
+
+      <div class="detalhes-wrapper">
+        <div id="detalhes">
+          <h3 id="detalhes-nome"></h3>
+          <div>Valor total a pagar até 15/12:</div>
+          <div class="valor-destaque">R$ <span id="detalhes-valor"></span></div>
+          <div><b>PIX:</b> 40029485878 – Thiago Pereira da Silva</div>
+
+          <div class="botoes">
+            <button class="sim" onclick="confirmar(true)">✅ Vou participar</button>
+            <button class="nao" onclick="confirmar(false)">❌ Não vou</button>
+          </div>
+
+          <div class="status-texto" id="detalhes-status"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rodape">
+      As confirmações ficam salvas apenas neste aparelho (navegador) para controle visual.
+    </div>
+  </div>
+
+  <script>
+    // Lista de pessoas com o valor individual já calculado
+    const pessoas = [
+      { id: 'thiago', nome: "Thiago", valor: 389.69 },
+      { id: 'paula', nome: "Paula", valor: 389.69 },
+      { id: 'edna', nome: "Edna (sogra Thiago)", valor: 389.69 },
+      { id: 'rodrigo', nome: "Rodrigo (cunhado Thiago)", valor: 389.69 },
+      { id: 'patricia', nome: "Patricia (cunhada Thiago)", valor: 389.69 },
+      { id: 'fatima', nome: "Fatima", valor: 267.85 },
+      { id: 'eliseu', nome: "Eliseu (Amigo Tia Fatima)", valor: 267.85 },
+      { id: 'tio_cido', nome: "Tio Cido", valor: 389.69 },
+      { id: 'tia_dete', nome: "Tia Dete", valor: 389.69 },
+      { id: 'gusta', nome: "Gusta", valor: 389.69 },
+      { id: 'ricardo', nome: "Ricardo", valor: 389.69 },
+      { id: 'eliane', nome: "Eliane", valor: 267.85 },
+      { id: 'pereira', nome: "Pereira", valor: 267.85 },
+      { id: 'tia_te', nome: "Tia Tê", valor: 267.85 },
+      { id: 'camila', nome: "Camila", valor: 267.85 },
+      { id: 'gabriel', nome: "Gabriel", valor: 389.69 },
+      { id: 'tia_bene', nome: "Tia Bene", valor: 267.85 },
+      { id: 'tio_vardo', nome: "Tio Vardo", valor: 267.85 },
+      { id: 'michel', nome: "Michel", valor: 389.69 },
+      { id: 'silmara', nome: "Silmara", valor: 267.85 },
+      { id: 'mae_silmara', nome: "Mãe Silmara", valor: 267.85 },
+      { id: 'heber', nome: "Heber", valor: 267.85 },
+      { id: 'thais', nome: "Thais", valor: 132.14 },
+      { id: 'adele', nome: "Adele (Esposa do Heber)", valor: 132.14 },
+      { id: 'tia_lena', nome: "Tia Lena", valor: 132.14 },
+      { id: 'tio_done', nome: "Tio Done", valor: 132.14 },
+      { id: 'ruth', nome: "Ruth", valor: 132.14 },
+      { id: 'familia_thais_01', nome: "Familia ela Thais Pessoa 01", valor: 132.14 }
+    ];
+
+    const STORAGE_KEY = 'confirmacoes_chacara_31_12_02_01';
+
+    let confirmacoes = {};
+    let pessoaSelecionada = null;
+
+    function carregarConfirmacoes() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) confirmacoes = JSON.parse(salvo) || {};
+      } catch (e) {
+        confirmacoes = {};
+      }
+    }
+
+    function salvarConfirmacoes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(confirmacoes));
+      } catch (e) {
+        // se der erro, simplesmente ignora
+      }
+    }
+
+    const listaDiv = document.getElementById("lista-nomes");
+    const detalhesDiv = document.getElementById("detalhes");
+
+    function montarLista() {
+      listaDiv.innerHTML = '';
+      pessoas.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "nome";
+        div.dataset.id = p.id;
+        div.innerHTML = <span>${p.nome}</span>;
+
+        const status = confirmacoes[p.id];
+        if (status === 'sim') {
+          div.classList.add('respondeu-sim');
+          const span = document.createElement('span');
+          span.className = 'label';
+          span.textContent = 'Vai';
+          div.appendChild(span);
+        } else if (status === 'nao') {
+          div.classList.add('respondeu-nao');
+          const span = document.createElement('span');
+          span.className = 'label';
+          span.textContent = 'Não vai';
+          div.appendChild(span);
+        }
+
+        div.onclick = () => abrirDetalhes(p);
+        listaDiv.appendChild(div);
+      });
+    }
+
+    function abrirDetalhes(pessoa) {
+      pessoaSelecionada = pessoa;
+      document.getElementById("detalhes-nome").innerText = pessoa.nome;
+      document.getElementById("detalhes-valor").innerText = pessoa.valor.toFixed(2).replace('.', ',');
+
+      const status = confirmacoes[pessoa.id];
+      const statusEl = document.getElementById('detalhes-status');
+      if (status === 'sim') {
+        statusEl.textContent = 'Você já marcou: VAI participar.';
+        statusEl.style.color = '#1b7a31';
+      } else if (status === 'nao') {
+        statusEl.textContent = 'Você já marcou: NÃO vai participar.';
+        statusEl.style.color = '#b02116';
+      } else {
+        statusEl.textContent = 'Escolha abaixo se você vai ou não.';
+        statusEl.style.color = '#333';
+      }
+
+      detalhesDiv.style.display = "block";
+    }
+
+    function confirmar(vai) {
+      if (!pessoaSelecionada) return;
+
+      confirmacoes[pessoaSelecionada.id] = vai ? 'sim' : 'nao';
+      salvarConfirmacoes();
+      montarLista();
+
+      const statusEl = document.getElementById('detalhes-status');
+      if (vai) {
+        statusEl.textContent = 'Presença confirmada! Você MARCOU que vai participar.';
+        statusEl.style.color = '#1b7a31';
+      } else {
+        statusEl.textContent = 'Marcado que você NÃO vai participar.';
+        statusEl.style.color = '#b02116';
+      }
+
+      alert(vai ? 'Presença confirmada!' : 'Marcado como não vai.');
+    }
+
+    function copiarPix() {
+      const chave = document.getElementById('pix-chave').textContent.trim();
+      navigator.clipboard.writeText(chave).then(() => {
+        const msg = document.getElementById('copiar-msg');
+        msg.textContent = 'Chave copiada!';
+        setTimeout(() => msg.textContent = '', 2000);
+      }).catch(() => {
+        alert('Não foi possível copiar, mas a chave está logo acima.');
+      });
+    }
+
+    // inicialização
+    carregarConfirmacoes();
+    montarLista();
+  </script>
+</body>
+</html>
